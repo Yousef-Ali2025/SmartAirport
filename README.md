@@ -7,7 +7,7 @@ Our project simulates what happens to a passenger's bags from check-in until the
 ## Who's working on what
 
 ### Data Structure
-| Member | Task | 
+| Member | Data Structure | 
 | --- | --- |
 | Yousef | Linked List| 
 | Nafi | Graph | 
