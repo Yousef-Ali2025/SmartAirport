@@ -24,4 +24,4 @@ We've set up the classes so far. The menu is still empty, so running the project
 
 ## Working on your part
 
-Create your own branch from `main` before you start coding. Once you've tested your changes, push your branch and open a pull request into `main`. If you need to change a method someone else uses, let them know in the group chat first.
+You can just go to [src/smartairport](src/smartairport) and click on the class you want to edit.
