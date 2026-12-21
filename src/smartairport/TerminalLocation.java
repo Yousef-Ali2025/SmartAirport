@@ -1,14 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package smartairport;
 
-/**
- *
- * @author RealY
- */
 public class TerminalLocation {
-     // Represents a location in the airport terminal graph.
-    // TODO: Add an identifier and any location details needed for routing.
+
+    // One location is one point on the map, such as "Baggage Hall" or "Gate A".
+
+    // TerminalLocation(String name)
+    //     Check for null before trimming spaces. Reject an empty name.
+    //     Save the trimmed name in a String field called name.
+    //     TerminalGraph checks for duplicate names before adding a location.
+
+    // String toString()
+    //     Return just the name. The graph will join these names into a path.
+
+    // For example, "  Gate A " should display as "Gate A". Adding "Gate A"
+    // again should not create a second location or erase its existing routes.
 }

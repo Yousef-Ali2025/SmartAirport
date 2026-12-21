@@ -1,20 +1,35 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package smartairport;
 
-/**
- *
- * @author RealY
- */
 public class Main {
 
-    /**
-     * @param args the command line arguments
-     */
+    // String ask(String prompt)
+    //     Use one Scanner for the whole program. Print the question and read
+    //     a full line with nextLine().trim() so names can contain spaces.
+
+    // int number(String prompt)
+    //     Call ask and try Integer.parseInt. If the user types letters, catch
+    //     NumberFormatException and ask again. Keep both helpers static.
+
     public static void main(String[] args) {
-        // TODO: Display the menu, read choices, and call AirportSystem operations.
+        // Create one AirportSystem before the loop so the data survives
+        // each menu choice. Use a switch and repeat until option 11.
+
+        // 1. Manage locations and routes using airport.graph. Include
+        //    a way to add flights before the first passenger checks in.
+        // 2. Ask for passenger ID, name, flight number and bag count.
+        //    Pass them to checkIn. The system creates the bag IDs.
+        // 3. List passengers, flights or waiting bags. A blank search
+        //    shows all records. Let the user filter flights by status.
+        // 4. Call boardNext and show which flight was selected.
+        // 5. Ask for a flight number and print routeBags(number).
+        // 6. Offer load(number) or unload(number) for that flight.
+        // 7. Call depart(number) and show the result.
+        // 8. Offer cancel(number) or removePassenger(id).
+        // 9. Call undo once and print what changed.
+        // 10. Search passengers or flights and print all matches.
+        // 11. Exit. For any other choice show the valid numbers.
+
+        // Catch invalid input inside the loop. Try typing "abc", then 12,
+        // then 11. The first two should show a message and 11 should exit.
     }
-    
 }
