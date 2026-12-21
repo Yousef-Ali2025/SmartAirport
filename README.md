@@ -6,13 +6,23 @@ Our project simulates what happens to a passenger's bags from check-in until the
 
 ## Who's working on what
 
+### Data Structure
+| Member | Task | 
+| --- | --- |
+| Yousef | Linked List| 
+| Nafi | Graph | 
+| Arkana | Priority Queue |
+| Prince | Queue |
+| Fishee | Stack | 
+
+### Entity Classes
 | Member | Task | Classes |
 | --- | --- | --- |
-| Yousef | Linked list, queue, stack, undo and menu integration | `CustomLinkedList`, `CustomQueue`, `CustomStack`, `AirportSystem`, `Main` |
-| Nafi | Terminal map and shortest routes using Dijkstra's algorithm | `TerminalLocation`, `TerminalGraph` |
-| Arkana | Flight scheduling and dispatch | `Flight`, `FlightPriorityQueue` |
-| Prince | Passenger check-in, search and removal | `Passenger` |
-| Fishee | Baggage tagging, loading and unloading | `BaggageItem` |
+| Yousef | - | - |
+| Nafi | - | - |
+| Arkana | - | - |
+| Prince | - | - |
+| Fishee | - | - |
 
 ## Getting started
 
