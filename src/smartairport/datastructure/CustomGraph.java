@@ -1,6 +1,6 @@
-package smartairport;
+package smartairport.datastructure;
 
-public class TerminalGraph {
+public class CustomGraph {
 
     // Use a HashMap<String, TerminalLocation> for finding locations by name.
     // For each name keep a list of outgoing edges. An Edge can be a small class

@@ -1,4 +1,4 @@
-package smartairport;
+package smartairport.menu;
 
 public class AirportSystem {
 

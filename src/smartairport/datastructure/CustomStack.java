@@ -1,4 +1,4 @@
-package smartairport;
+package smartairport.datastructure;
 
 public class CustomStack {
 

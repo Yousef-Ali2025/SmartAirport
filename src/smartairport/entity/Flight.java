@@ -1,4 +1,4 @@
-package smartairport;
+package smartairport.entity;
 
 public class Flight {
 

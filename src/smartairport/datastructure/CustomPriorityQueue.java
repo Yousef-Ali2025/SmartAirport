@@ -1,6 +1,6 @@
-package smartairport;
+package smartairport.datastructure;
 
-public class FlightPriorityQueue {
+public class CustomPriorityQueue {
 
     // Keep only Waiting flights in a CustomLinkedList<Flight> called items.
     // Keep it sorted when inserting so the next flight is always at the head.
