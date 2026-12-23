@@ -207,46 +207,49 @@ public class CustomLinkedList<T> {
     //removes the first node containing a specified value.
     public boolean remove(T value) {
         Node<T> previous = null;
-        
+
         //current will be the node to remove. start searching from the head.
         Node<T> current = this.head;
 
         //Traverse the list until the value is found or the end is reached.
         while (current != null) {
-            
+
             //Stop when the current node contains the specified value.
             if (current.getData().equals(value)) {
                 break;
             }
 
-            
             //Keep previous one node behind current while traversing.
             previous = current;
             current = current.getNextNode();
         }
-        
-        
+
         //if current is null, the value wasn't found. do nothing.
         if (current == null) {
             return false;
         }
-        
+
         //if current reached somewhere but previous is still null, then current is the first node, removeFirst method.
         if (previous == null) {
             removeFirst();
             return true;
         }
-        
+
         //if current is in the middle or at the end, bypass current by linking previous directly to the next node.
         previous.setNextNode(current.getNextNode());
-        
+
         //if current is the last node, update the tail too.
         if (current == this.tail) {
             this.tail = previous;
         }
-        
+
         //decrease size once
         size--;
         return true;
+    }
+
+    // Returns the head node so other classes in the same package can traverse the linked list.
+    Node<T> getHead() {
+        return this.head;
     }
 }
