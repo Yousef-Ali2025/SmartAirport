@@ -1,10 +1,10 @@
 package smartairport.entity;
 
-public class TerminalLocation {
+public class TerminalMap {
 
     // One location is one point on the map, such as "Baggage Hall" or "Gate A".
 
-    // TerminalLocation(String name)
+    // TerminalMap(String name)
     //     Check for null before trimming spaces. Reject an empty name.
     //     Save the trimmed name in a String field called name.
     //     TerminalGraph checks for duplicate names before adding a location.
