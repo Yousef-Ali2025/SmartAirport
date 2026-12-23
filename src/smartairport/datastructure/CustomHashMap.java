@@ -1,9 +1,5 @@
 package smartairport.datastructure;
 
-
-//Quick explanation: stores key-value entries in buckets chosen by each key's hash.
-//Collisions share linked lists; the array grows and rehashes when load exceeds 75%.
-
 public class CustomHashMap<K, V> {
 
     //Entry class, each Entry has key and value.
