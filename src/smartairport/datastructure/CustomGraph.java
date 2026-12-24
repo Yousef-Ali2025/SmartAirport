@@ -1,6 +1,108 @@
 package smartairport.datastructure;
 
-public class CustomGraph {
+public class CustomGraph{
+    
+    private static class Vertex{
+        String vertexName;
+        Boolean visited;
+        int distance;
+        
+        public Vertex(String vertexName){
+            this.vertexName = vertexName;
+            this.visited = false;
+            this.distance = Integer.MAX_VALUE;
+        }
+    }
+    
+    private static class Edge{
+        
+        String toVertex;
+        int weight;
+        
+        public Edge( String toVertex, int weight){
+            this.toVertex = toVertex;
+            this.weight = weight;
+        }
+        
+        public void setWeight(int weight){
+            this.weight = weight;
+        }
+        
+        @Override
+        public String toString(){
+            return "[" + toVertex + ", " + weight + "]";
+        }
+    }
+    
+    CustomHashMap<String, CustomLinkedList<Edge>> graph = new CustomHashMap<>();
+    
+    public boolean containsVertex(String vertexName){
+        return graph.containsKey(vertexName);
+    }
+    
+    public void addLocation(String vertexName){
+        CustomLinkedList<Edge> edgeList = new CustomLinkedList<>();
+        
+        if(!containsVertex(vertexName)){
+            graph.put(vertexName, edgeList);
+        }
+    }
+    
+    public void addRoute(String from, String to, int weight){
+        if(containsVertex(from) && containsVertex(to)){
+            Edge routeTo = new Edge(to, weight);
+            Edge routeBack = new Edge(from, weight);
+            
+            if(!graph.get(from).contains(routeTo)){
+                
+                graph.get(from).addLast(routeTo);
+                graph.get(to).addLast(routeBack);
+            }
+            else{
+                // Replace the existing weight to this new one
+            }
+        }
+    }
+    
+    @Override
+    public String toString(){
+        String text = "===== Graph Adjacency List =====\n";
+        
+        for(int i = 0; i < graph.bucket.length; i++){
+            if(graph.bucket[i] != null){
+                Node<CustomHashMap.Entry<String, CustomLinkedList<Edge>>>   // Dont mind both of this
+                        head = graph.bucket[i].getHead();                   // its just a type of variable
+                                                                            // that is pulled from another
+                Node<CustomHashMap.Entry<String, CustomLinkedList<Edge>>>   // class.
+                        current = head;
+
+                
+
+                while(current != null){
+                    text += "[" + current.getData().key + "]:" + 
+                            current.getData().value.toString() + "\n"; 
+                    current = current.getNextNode();
+                }
+                
+            }
+        }
+        
+        return text;
+    }
+    
+//    public CustomLinkedList shortestPath(String from, String to){
+//        CustomLinkedList<Edge> path = new CustomLinkedList<>();
+//        
+//        if(containsVertex(from) && containsVertex(to)){ // <-- if it has the vertex
+//            if(graph.get(from) != null && graph.get(to) != null){ // <-- if the vertex has edges
+//                
+//                
+//            }
+//            else return null;
+//        }
+//        else return null;
+//    }
+}
 
     // Use a HashMap<String, TerminalLocation> for finding locations by name.
     // For each name keep a list of outgoing edges. An Edge can be a small class
@@ -37,4 +139,3 @@ public class CustomGraph {
     // Try Hall -> Gate A (9), Hall -> Security (2), Security -> Gate A (3).
     // The answer should be Hall -> Security -> Gate A (5 min).
     // Going from Hall to itself takes 0 minutes.
-}

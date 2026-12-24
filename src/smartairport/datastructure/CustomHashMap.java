@@ -3,8 +3,7 @@ package smartairport.datastructure;
 public class CustomHashMap<K, V> {
 
     //Entry class, each Entry has key and value.
-    private static class Entry<K, V> {
-
+    static class Entry<K, V> {                   //<--- changed access to default
         K key;
         V value;
 
@@ -13,10 +12,10 @@ public class CustomHashMap<K, V> {
             this.value = value;
         }
     }
-
+    
     /*create an array of buckets, where each used bucket holds a LinkedList of entries. 
     (we will later make it 16 buckets)*/
-    private CustomLinkedList<Entry<K, V>>[] bucket;
+    CustomLinkedList<Entry<K, V>>[] bucket;     //<--- changed access to default
 
     //amount of entries across all buckets, note that one bucket may hold multiple entries in a linked list
     private int size;
@@ -26,6 +25,8 @@ public class CustomHashMap<K, V> {
         bucket = (CustomLinkedList<Entry<K, V>>[]) new CustomLinkedList[16];
         this.size = 0;
     }
+    
+//    ==================== HashMap Methods ====================    
 
     /*getHashKey Calculates which bucket a given key belongs to in your HashMap. its private since other classes 
     don't need it*/
@@ -43,43 +44,7 @@ public class CustomHashMap<K, V> {
         resized.
          */
     }
-
-    //Inserts a new key. If the key already exists, updates its value instead.
-    public void put(K key, V value) {
-
-        //Exception handling for null keys.
-        if (key == null) {
-            throw new IllegalArgumentException("Null keys are not allowed");
-        }
-
-        //search for the entry with this key if it exists before (using findEntry method shown later)
-        Entry<K, V> current = findEntry(key);
-        //if it was found, change it to the new entered value and exit this method.
-        if (current != null) {
-            current.value = value;
-            return;
-        }
-
-        //use previous getHashKey method to identifty currect bucket
-        int index = getHashKey(key);
-
-        //if the bucket is empty, create a new linked list inside it.
-        if (bucket[index] == null) {
-            bucket[index] = new CustomLinkedList<>();
-        }
-
-        //Insert the entry at the head of the linked list
-        bucket[index].addFirst(new Entry<>(key, value));
-
-        //increase size by one.
-        size++;
-
-        //uses resize method (doubles the amount of buckets) if the amount of entries exceeds 75% the amount of buckets.
-        if (size > bucket.length * 0.75) {
-            resize();
-        }
-    }
-
+    
     //Double the amount of buckets and rehash entries into new bucket lists. private since no other classes needs it.
     private void resize() {
 
@@ -119,6 +84,111 @@ public class CustomHashMap<K, V> {
             }
         }
     }
+    
+//    ==================== Insertion ====================
+
+    //Inserts a new key. If the key already exists, updates its value instead.
+    public void put(K key, V value) {
+
+        //Exception handling for null keys.
+        if (key == null) {
+            throw new IllegalArgumentException("Null keys are not allowed");
+        }
+
+        //search for the entry with this key if it exists before (using findEntry method shown later)
+        Entry<K, V> current = findEntry(key);
+        //if it was found, change it to the new entered value and exit this method.
+        if (current != null) {
+            current.value = value;
+            return;
+        }
+
+        //use previous getHashKey method to identifty currect bucket
+        int index = getHashKey(key);
+
+        //if the bucket is empty, create a new linked list inside it.
+        if (bucket[index] == null) {
+            bucket[index] = new CustomLinkedList<>();
+        }
+
+        //Insert the entry at the head of the linked list
+        bucket[index].addFirst(new Entry<>(key, value));
+
+        //increase size by one.
+        size++;
+
+        //uses resize method (doubles the amount of buckets) if the amount of entries exceeds 75% the amount of buckets.
+        if (size > bucket.length * 0.75) {
+            resize();
+        }
+    }
+    
+//    ==================== Deletion ====================
+    
+    //Removes the key and returns its value; null if not found.
+    public V remove(K key) {
+
+        //Search for the entry containing the specified key using findEntry method.
+        Entry<K, V> current = findEntry(key);
+
+        //if the key doesn't exist, return null.
+        if (current == null) {
+            return null;
+        }
+
+        //else, if it was found, remove the entry from its bucket using our LinkedList's remove method.
+        bucket[getHashKey(key)].remove(current);
+
+        //Decrease the total amount of entries once.
+        size--;
+
+        //return the value of the removed entry then exit method..
+        return current.value;
+    }
+
+//    ==================== Search ====================
+    
+    //Searches for the specified key and returns its entry, or null if the key doesn't exist.
+    private Entry<K, V> findEntry(K key) {
+
+        if (key != null) {  //Exception handling for null keys.
+            int index = getHashKey(key);    //Calculate which bucket to search.
+
+            if (bucket[index] != null) { /*If the bucket is empty, the key doesn't exist, 
+                                           return null and exit method.
+                                         */
+                Node<Entry<K, V>> current = bucket[index].getHead(); //Start from the head of the bucket's linked list.
+
+                while (current != null) { //Traverse the linked list until the key is found.
+                    Entry<K, V> entry = current.getData();
+                    
+                    if (entry.key.equals(key)) { //if it was found, return the entry and exit the method
+                        return entry;
+                    }
+                    
+                    current = current.getNextNode();
+                }
+
+                /*if we went through the whole bucket and still didn't find 
+                  the entry, return null and exit method
+                */
+                
+                return null;
+            }
+            
+            else return null;
+        }
+        throw new IllegalArgumentException("Null keys are not allowed");
+    }
+    
+    // Returns the value associated with the given key (or null if not found)
+    public V get(K key) {
+        //Search for the entry containing the given key using findEntry method.
+        Entry<K, V> current = findEntry(key);
+
+        if (current != null) return current.value;
+        else return null;
+    }
 
     //Returns a list of current keys (There is no guarnteed order)
     public CustomLinkedList<K> keys() {
@@ -147,56 +217,7 @@ public class CustomHashMap<K, V> {
 
         return keys;
     }
-
-    // Returns the value associated with the given key (or null if not found)
-    public V get(K key) {
-
-        //Search for the entry containing the given key using findEntry method.
-        Entry<K, V> current = findEntry(key);
-
-        if (current == null) {
-            return null;
-        } else {
-            return current.value;
-        }
-    }
-
-    //Searches for the specified key and returns its entry, or null if the key doesn't exist.
-    private Entry<K, V> findEntry(K key) {
-
-        //Exception handling for null keys.
-        if (key == null) {
-            throw new IllegalArgumentException("Null keys are not allowed");
-        }
-
-        //Calculate which bucket to search.
-        int index = getHashKey(key);
-
-        //If the bucket is empty, the key doesn't exist, return null and exit method.
-        if (bucket[index] == null) {
-            return null;
-        }
-
-        //Start from the head of the bucket's linked list.
-        Node<Entry<K, V>> current = bucket[index].getHead();
-
-        //Traverse the linked list until the key is found.
-        while (current != null) {
-
-            Entry<K, V> entry = current.getData();
-
-            //if it was found, return the entry and exit the method
-            if (entry.key.equals(key)) {
-                return entry;
-            }
-
-            current = current.getNextNode();
-        }
-
-        //if we went through the whole bucket and still didn't find the entry, return null and exit method
-        return null;
-    }
-
+    
     //Checks whether a key exists, even when its value is null.
     public boolean containsKey(K key) {
 
@@ -204,12 +225,10 @@ public class CustomHashMap<K, V> {
         Entry<K, V> entry = findEntry(key);
 
         // Check whether the entry exists.
-        if (entry != null) {
-            return true;
-        } else {
-            return false;
-        }
+        return entry != null; // <-- changed this one too
     }
+    
+//    ==================== Getter ====================
 
     //Returns the number of stored key-value pairs.
     public int size() {
@@ -220,25 +239,24 @@ public class CustomHashMap<K, V> {
     public boolean isEmpty() {
         return size == 0;
     }
+    
+    @Override
+    public String toString(){ // Still on progress..
+        String text = "{";
+        
+        for(CustomLinkedList<Entry<K, V>> entryList : bucket){
+            if(entryList != null){
+                Node<Entry<K, V>> head = entryList.getHead();
 
-    //Removes the key and returns its value; null if not found.
-    public V remove(K key) {
-
-        //Search for the entry containing the specified key using findEntry method.
-        Entry<K, V> current = findEntry(key);
-
-        //if the key doesn't exist, return null.
-        if (current == null) {
-            return null;
+                Node<Entry<K, V>> current = head;
+                while(current != null){
+                    text += current.getData().key + " = " + current.getData().value + ", ";
+                    current = current.getNextNode();
+                }
+            }
         }
-
-        //else, if it was found, remove the entry from its bucket using our LinkedList's remove method.
-        bucket[getHashKey(key)].remove(current);
-
-        //Decrease the total amount of entries once.
-        size--;
-
-        //return the value of the removed entry then exit method..
-        return current.value;
+        text += "}";
+        
+        return text;
     }
 }

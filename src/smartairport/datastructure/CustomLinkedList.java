@@ -58,7 +58,52 @@ public class CustomLinkedList<T> {
     public boolean isEmpty() {
         return size == 0;
     }
+    
+    // Returns the head node so other classes in the same package can traverse the linked list.
+    Node<T> getHead() {
+        return this.head;
+    }
 
+//    ==================== Insertion ====================
+    
+    /*Note for the 2 methods above: index/position starts at 0 and goes up to size - 1. 
+    This is a common way of counting in programming */
+    //adds a node at a given index. Uses addFirst method if it was the first index or addLast if index equals size
+    public void add(int index, T value) {
+
+        //exception handling if the givin index/position is less than 0 or more than the size of the list.
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index: " + index);
+        }
+
+        //Exception handling for null values.
+        if (value == null) {
+            throw new IllegalArgumentException("Null values are not allowed");
+        }
+
+        //if statements if you choose the first or last index.
+        if (index == 0) {
+            addFirst(value);
+            return;
+        }
+        if (index == size) {
+            addLast(value);
+            return;
+        }
+
+        /*If the index is in the middle, find the previous node (index - 1). Save its next link in the new
+        node before changing the previous node's link.
+         */
+        Node<T> previous = nodeAt(index - 1);
+        Node<T> newNode = new Node<>(value);
+        newNode.setNextNode(previous.getNextNode());
+        previous.setNextNode(newNode);
+
+        //increase size once
+        size++;
+
+    }
+    
     /*almost exactly like insertAtHead method that we learned in linked list, except that I made it change the
     tail too if this was the first node added (and of course added the exception handling and a new line for size)
      */
@@ -109,75 +154,8 @@ public class CustomLinkedList<T> {
         //increase size once
         size++;
     }
-
-    //returns a node at a given index/position (this method is private, it will be used only here).
-    private Node<T> nodeAt(int index) {
-        Node<T> current = this.head;
-        for (int i = 0; i < index; i++) {
-            current = current.getNextNode();
-        }
-        return current;
-    }
-
-    //This is where we retrieve the data stored inside the node at the given index.
-    public T get(int index) {
-
-        //exception handling if the givin index/position is less than 0 or equal to or more than the size of the list.
-        if (index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException("Index: " + index);
-        }
-
-        //calls the private nodeAt method above.
-        return nodeAt(index).getData();
-
-    }
-
-    /*Note for the 2 methods above: index/position starts at 0 and goes up to size - 1. 
-    This is a common way of counting in programming */
-    //adds a node at a given index. Uses addFirst method if it was the first index or addLast if index equals size
-    public void add(int index, T value) {
-
-        //exception handling if the givin index/position is less than 0 or more than the size of the list.
-        if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("Index: " + index);
-        }
-
-        //Exception handling for null values.
-        if (value == null) {
-            throw new IllegalArgumentException("Null values are not allowed");
-        }
-
-        //if statements if you choose the first or last index.
-        if (index == 0) {
-            addFirst(value);
-            return;
-        }
-        if (index == size) {
-            addLast(value);
-            return;
-        }
-
-        /*If the index is in the middle, find the previous node (index - 1). Save its next link in the new
-        node before changing the previous node's link.
-         */
-        Node<T> previous = nodeAt(index - 1);
-        Node<T> newNode = new Node<>(value);
-        newNode.setNextNode(previous.getNextNode());
-        previous.setNextNode(newNode);
-
-        //increase size once
-        size++;
-
-    }
-
-    //returns head data. returns null if the list is empty.
-    public T peekFirst() {
-        if (this.head == null) {
-            return null;
-        } else {
-            return this.head.getData();
-        }
-    }
+    
+//    ==================== Deletion ====================
 
     //removes head and returns its value. if it was the only node, both head and tail are set to null.
     public T removeFirst() {
@@ -248,8 +226,78 @@ public class CustomLinkedList<T> {
         return true;
     }
 
-    // Returns the head node so other classes in the same package can traverse the linked list.
-    Node<T> getHead() {
-        return this.head;
+//    ==================== Search ====================
+    
+    //returns a node at a given index/position (this method is private, it will be used only here).
+    private Node<T> nodeAt(int index) {
+        Node<T> current = this.head;
+        for (int i = 0; i < index; i++) {
+            current = current.getNextNode();
+        }
+        return current;
+    }
+    
+    /*
+    New Method to see if it has an item already.. i'll explain later
+    */
+    public boolean contains(T item){
+        boolean found = false;
+
+        if(!isEmpty()){
+            Node<T> t = head;
+            
+            int c = 1;
+            while(t.getNextNode() != null && t.getNextNode().getData() != item){
+                t = t.getNextNode(); c++;
+            }
+
+            if(c <= size && t.getData().equals(item)){
+                found = true;
+            }
+        }
+        return found;
+    }
+
+    //This is where we retrieve the data stored inside the node at the given index.
+    public T get(int index) {
+
+        //exception handling if the givin index/position is less than 0 or equal to or more than the size of the list.
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index);
+        }
+
+        //calls the private nodeAt method above.
+        return nodeAt(index).getData();
+
+    }
+    
+    //returns head data. returns null if the list is empty.
+    public T peekFirst() {
+        if (this.head == null) {
+            return null;
+        } else {
+            return this.head.getData();
+        }
+    }
+    
+//    ==================== toString ====================
+    
+    @Override
+    public String toString(){
+        String text = "[";
+        
+        Node t = head;
+        
+        
+        while(t != null && t.getNextNode() != null){
+            text += t.getData() + ", ";
+            t = t.getNextNode();
+        }
+        
+        if(t!= null) text += t + "]";
+        else text += "]";
+        
+        
+        return text;
     }
 }

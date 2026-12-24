@@ -1,6 +1,8 @@
 package smartairport;
 
-public class Main {
+import smartairport.datastructure.*;
+
+public class Main{
 
     // String ask(String prompt)
     //     Use one Scanner for the whole program. Print the question and read
@@ -31,5 +33,26 @@ public class Main {
 
         // Catch invalid input inside the loop. Try typing "abc", then 12,
         // then 11. The first two should show a message and 11 should exit.
+        
+        CustomGraph g = new CustomGraph();
+        
+        g.addLocation("Loc1");
+        g.addLocation("Loc2");
+        g.addLocation("Loc3");
+        g.addLocation("Loc4");
+        g.addLocation("Loc5");
+        g.addLocation("Loc5");
+        g.addLocation("Location");
+        
+        g.addRoute("Loc1", "Loc2", 10);
+        g.addRoute("Location", "Loc2", 10);
+        g.addRoute("Loc1", "Loc17", 10);
+        
+        System.out.print(g);
+
+//        CustomHashMap<String, Integer> hm = new CustomHashMap<>();
+//        
+//        hm.put("Meow", 2);
+//        System.out.println(hm);
     }
 }
