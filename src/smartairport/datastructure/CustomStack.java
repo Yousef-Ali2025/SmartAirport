@@ -1,30 +1,54 @@
 package smartairport.datastructure;
 
-public class CustomStack {
+public class CustomStack<T> {
 
-    // Use CustomStack<T> with one CustomLinkedList<T> called items.
-    // The head is the top. Each flight needs its own stack of bags.
-    // AirportSystem also needs a separate stack for undo actions.
+    private CustomLinkedList<T> items;
 
-    // void push(T value)
-    //     Use items.addFirst(value) so the newest item is at the top.
+    public CustomStack() {
+        items = new CustomLinkedList<T>();
+    }
 
-    // T pop()
-    //     Return items.removeFirst(). Return null if the stack is empty.
+    public void push(T value) {
+        items.addFirst(value);
+    }
 
-    // T peek()
-    //     Return items.peekFirst() without changing the stack.
+    public T pop() {
+        if (items.isEmpty()) {
+            return null;
+        } else {
+            T data = items.removeFirst();
+            return data;
+        }
+    }
 
-    // int size() and boolean isEmpty()
-    //     Return the corresponding results from items.
+    public T peek() {
+        if (items.isEmpty()) {
+            return null;
+        } else {
+            T data = items.peekFirst();
+            return data;
+        }
+    }
 
-    // T get(int index)
-    //     Use items.get(index) for display. Index 0 is the top.
+    public int size() {
+        int count = items.size();
+        return count;
+    }
 
-    // boolean remove(T value)
-    //     Use items.remove(value) only for cleanup, e.g. a passenger cancels.
-    //     Preserve the order of the other bags. Normal unloading uses pop().
+    public boolean isEmpty() {
+        if (items.size() == 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
-    // Try pushing A then B. Peek should show B, size should still be 2,
-    // and three pops should give B, A, null.
+    public T get(int index) {
+        T data = items.get(index);
+        return data;
+    }
+
+    public boolean remove(T value) {
+        return items.remove(value);
+    }
 }
