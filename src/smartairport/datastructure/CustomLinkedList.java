@@ -234,15 +234,11 @@ public class CustomLinkedList<T> {
 
     /*
     New Method to see if it has an item already.. i'll explain later
-<<<<<<< HEAD
     */
-    public boolean contains(T item){
-    boolean found = false;
-=======
-     */
+
     public boolean contains(T item) {
         boolean found = false;
->>>>>>> 96b1a0a27ae2d2dd18fe2d9c1ee2ff4128608121
+
 
         if (!isEmpty()) {
             Node<T> t = head;
@@ -256,11 +252,7 @@ public class CustomLinkedList<T> {
             }
         }
 
-<<<<<<< HEAD
     return found;
-=======
-        return found;
->>>>>>> 96b1a0a27ae2d2dd18fe2d9c1ee2ff4128608121
     }
 
     //This is where we retrieve the data stored inside the node at the given index.
