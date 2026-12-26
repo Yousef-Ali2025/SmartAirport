@@ -1,7 +1,8 @@
 package smartairport.menu;
 
-public class AirportSystem {
+import smartairport.*;
 
+public class AirportSystem {
     // Keep one set of airport records here. Main reads input and prints results.
     // Use HashMaps for passenger ID and flight number. TerminalGraph handles
     // location names. Keep passenger check-in order separately for display.

@@ -1,8 +1,13 @@
 package smartairport.entity;
 
-public class TerminalMap {
+import smartairport.datastructure.CustomGraph;
 
-    // One location is one point on the map, such as "Baggage Hall" or "Gate A".
+public class TerminalMap {
+    public CustomGraph map = new CustomGraph();
+    
+}
+
+// One location is one point on the map, such as "Baggage Hall" or "Gate A".
 
     // TerminalMap(String name)
     //     Check for null before trimming spaces. Reject an empty name.
@@ -14,4 +19,3 @@ public class TerminalMap {
 
     // For example, "  Gate A " should display as "Gate A". Adding "Gate A"
     // again should not create a second location or erase its existing routes.
-}
