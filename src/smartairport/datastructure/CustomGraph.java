@@ -95,21 +95,25 @@ public class CustomGraph{
         found.addFirst(from);
         distanceFrom.put(from, 0);
             
-        while(true){
-            String currentVertex = null;
+        while(true){ // Only stops on break command
+            String closestUnvisited = null; // To simply see this as the previous vertex.
 
             for (Node<String> n = found.getHead(); n != null; n = n.getNextNode()) {
                 String vertex = n.getData();
 
-                if (!visited.contains(vertex) && (currentVertex == null || 
-                        distanceFrom.get(vertex) < distanceFrom.get(currentVertex)))
-                    currentVertex = vertex;
+                if (!visited.contains(vertex) && (closestUnvisited == null || distanceFrom.get(vertex) < distanceFrom.get(closestUnvisited)))
+                    /* First condition is if the vertex is not visited. Second condition is when the closest unvisited vertex in not 
+                    yet defined OR the current vertex is closer to the target than the previous vertex (The context here is if the 
+                    "Closest Unvisited Vertex" is set by a vertex.
+                    */
+
+                    closestUnvisited = vertex;
             }
             
-            if(currentVertex == null || currentVertex.equals(to)) break;        
-            visited.addLast(currentVertex);
+            if(closestUnvisited == null || closestUnvisited.equals(to)) break; // If current stays null that means that found is empty.      
+            visited.addLast(closestUnvisited);
 
-            CustomLinkedList<Edge> edges = graph.get(currentVertex);
+            CustomLinkedList<Edge> edges = graph.get(closestUnvisited);
             if(edges == null) continue;
 
             
@@ -117,17 +121,17 @@ public class CustomGraph{
                 String vertex = edge.getData().toVertex;
                 if(visited.contains(vertex)) continue;
 
-                int totalDistance = distanceFrom.get(currentVertex) +  edge.getData().weight;
+                int totalDistance = distanceFrom.get(closestUnvisited) +  edge.getData().weight;
 
                 
                 if (!distanceFrom.containsKey(vertex)){
                     found.addLast(vertex);
                     distanceFrom.put(vertex, totalDistance);
-                    prevVertex.put(vertex, currentVertex);
+                    prevVertex.put(vertex, closestUnvisited);
                 }
                 else if(totalDistance < distanceFrom.get(vertex)){
                     distanceFrom.put(vertex, totalDistance);
-                    prevVertex.put(vertex, currentVertex);
+                    prevVertex.put(vertex, closestUnvisited);
                 }
             }  
         }
