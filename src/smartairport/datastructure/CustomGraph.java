@@ -87,30 +87,29 @@ public class CustomGraph{
             return path;
         }
         
-        CustomHashMap<String, Integer> distanceFrom = new CustomHashMap<>();
-        CustomHashMap<String, String> prevVertex = new CustomHashMap<>();
-        CustomLinkedList<String> found = new CustomLinkedList<>();
-        CustomLinkedList<String> visited = new CustomLinkedList<>();
+        CustomHashMap<String, Integer> distanceFrom = new CustomHashMap<>(); // This key is the vertex, this value is the sum of distance. (e.g (Start, 0) if to the next route take x minutes next entry is (vertexAfterStart, 0 + x)) 
+        CustomHashMap<String, String> prevVertex = new CustomHashMap<>(); // This key is the current vertex, the value is the vertex before current.
+        CustomLinkedList<String> found = new CustomLinkedList<>(); // Each node is a vertex. This is used to monitor every available vertex.
+        CustomLinkedList<String> visited = new CustomLinkedList<>(); // Each node is a vertex. Used to monitor if the vertex is already visited.
         
         found.addFirst(from);
         distanceFrom.put(from, 0);
             
         while(true){
-            
-            String unvisited = null;
+            String currentVertex = null;
 
             for (Node<String> n = found.getHead(); n != null; n = n.getNextNode()) {
                 String vertex = n.getData();
 
-                if (!visited.contains(vertex) && (unvisited == null || 
-                        distanceFrom.get(vertex) < distanceFrom.get(unvisited)))
-                    unvisited = vertex;
+                if (!visited.contains(vertex) && (currentVertex == null || 
+                        distanceFrom.get(vertex) < distanceFrom.get(currentVertex)))
+                    currentVertex = vertex;
             }
             
-            if(unvisited == null || unvisited.equals(to)) break;        
-            visited.addLast(unvisited);
+            if(currentVertex == null || currentVertex.equals(to)) break;        
+            visited.addLast(currentVertex);
 
-            CustomLinkedList<Edge> edges = graph.get(unvisited);
+            CustomLinkedList<Edge> edges = graph.get(currentVertex);
             if(edges == null) continue;
 
             
@@ -118,17 +117,17 @@ public class CustomGraph{
                 String vertex = edge.getData().toVertex;
                 if(visited.contains(vertex)) continue;
 
-                int totalDistance = distanceFrom.get(unvisited) +  edge.getData().weight;
+                int totalDistance = distanceFrom.get(currentVertex) +  edge.getData().weight;
 
                 
                 if (!distanceFrom.containsKey(vertex)){
                     found.addLast(vertex);
                     distanceFrom.put(vertex, totalDistance);
-                    prevVertex.put(vertex, unvisited);
+                    prevVertex.put(vertex, currentVertex);
                 }
                 else if(totalDistance < distanceFrom.get(vertex)){
                     distanceFrom.put(vertex, totalDistance);
-                    prevVertex.put(vertex, unvisited);
+                    prevVertex.put(vertex, currentVertex);
                 }
             }  
         }
