@@ -58,16 +58,13 @@ public class CustomLinkedList<T> {
     public boolean isEmpty() {
         return size == 0;
     }
-    
+
     // Returns the head node so other classes in the same package can traverse the linked list.
     Node<T> getHead() {
         return this.head;
     }
 
 //    ==================== Insertion ====================
-    
-    /*Note for the 2 methods above: index/position starts at 0 and goes up to size - 1. 
-    This is a common way of counting in programming */
     //adds a node at a given index. Uses addFirst method if it was the first index or addLast if index equals size
     public void add(int index, T value) {
 
@@ -103,7 +100,7 @@ public class CustomLinkedList<T> {
         size++;
 
     }
-    
+
     /*almost exactly like insertAtHead method that we learned in linked list, except that I made it change the
     tail too if this was the first node added (and of course added the exception handling and a new line for size)
      */
@@ -154,9 +151,8 @@ public class CustomLinkedList<T> {
         //increase size once
         size++;
     }
-    
-//    ==================== Deletion ====================
 
+//    ==================== Deletion ====================
     //removes head and returns its value. if it was the only node, both head and tail are set to null.
     public T removeFirst() {
 
@@ -227,7 +223,6 @@ public class CustomLinkedList<T> {
     }
 
 //    ==================== Search ====================
-    
     //returns a node at a given index/position (this method is private, it will be used only here).
     private Node<T> nodeAt(int index) {
         Node<T> current = this.head;
@@ -236,12 +231,18 @@ public class CustomLinkedList<T> {
         }
         return current;
     }
-    
+
     /*
     New Method to see if it has an item already.. i'll explain later
+<<<<<<< HEAD
     */
     public boolean contains(T item){
     boolean found = false;
+=======
+     */
+    public boolean contains(T item) {
+        boolean found = false;
+>>>>>>> 96b1a0a27ae2d2dd18fe2d9c1ee2ff4128608121
 
         if (!isEmpty()) {
             Node<T> t = head;
@@ -255,7 +256,11 @@ public class CustomLinkedList<T> {
             }
         }
 
+<<<<<<< HEAD
     return found;
+=======
+        return found;
+>>>>>>> 96b1a0a27ae2d2dd18fe2d9c1ee2ff4128608121
     }
 
     //This is where we retrieve the data stored inside the node at the given index.
@@ -270,7 +275,7 @@ public class CustomLinkedList<T> {
         return nodeAt(index).getData();
 
     }
-    
+
     //returns head data. returns null if the list is empty.
     public T peekFirst() {
         if (this.head == null) {
@@ -279,25 +284,25 @@ public class CustomLinkedList<T> {
             return this.head.getData();
         }
     }
-    
+
 //    ==================== toString ====================
-    
     @Override
-    public String toString(){
+    public String toString() {
         String text = "[";
-        
+
         Node t = head;
-        
-        
-        while(t != null && t.getNextNode() != null){
+
+        while (t != null && t.getNextNode() != null) {
             text += t.getData() + ", ";
             t = t.getNextNode();
         }
-        
-        if(t!= null) text += t + "]";
-        else text += "]";
-        
-        
+
+        if (t != null) {
+            text += t + "]";
+        } else {
+            text += "]";
+        }
+
         return text;
     }
 }
