@@ -113,7 +113,7 @@ public class CustomGraph{
             if(closestUnvisited == null || closestUnvisited.equals(to)) break; // If current stays null that means that found is empty.      
             visited.addLast(closestUnvisited);
 
-            CustomLinkedList<Edge> edges = graph.get(closestUnvisited);
+            CustomLinkedList<Edge> edges = graph.get(closestUnvisited); // "edges" is the Linkedlist of connections that the vertex "closestUnvisited" has.
             if(edges == null) continue;
 
             
@@ -137,7 +137,7 @@ public class CustomGraph{
         }
         
         if (!distanceFrom.containsKey(to)) {
-            System.out.println(distanceFrom);
+            System.out.println(distanceFrom + " failed");
             return path;
         }
 
@@ -147,7 +147,6 @@ public class CustomGraph{
 
             if(prevVertex.containsKey(v))
                 v = prevVertex.get(v);
-            else v = null;
         }
 
         return path;

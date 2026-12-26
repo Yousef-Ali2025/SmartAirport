@@ -62,7 +62,7 @@ public class Main{
         
         System.out.println("\n");
         
-        System.out.println(g.shortestPath("Loc1", "Location"));
+        System.out.println(g.shortestPath("Loc1", "Loc1"));
     
     }
 }
