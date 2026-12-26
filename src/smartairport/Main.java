@@ -45,7 +45,7 @@ public class Main{
         g.addLocation("Location");
 
         g.addRoute("Loc1", "Loc2", 2);
-//        g.addRoute("Loc1", "Loc3", 3);
+        g.addRoute("Loc1", "Loc3", 3);
         g.addRoute("Loc1", "Loc4", 1);
         
         g.addRoute("Loc2", "Loc5", 4);
@@ -62,7 +62,7 @@ public class Main{
         
         System.out.println("\n");
         
-        System.out.println(g.shortestPath("Loc1", "Loc3"));
+        System.out.println(g.shortestPath("Loc1", "Location"));
     
     }
 }
