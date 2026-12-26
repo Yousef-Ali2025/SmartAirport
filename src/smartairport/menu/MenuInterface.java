@@ -1,23 +1,28 @@
 package smartairport.menu;
 
 public interface MenuInterface{
-    abstract void manageLocation(int input);
     
-    abstract void checkInPassenger();
+    // I wanted to make it classy so that menu implements interface but it
+    // backfired because every method in menu are static methods. You can't
+    // inherit or implement a static method..
     
-    abstract void viewData();
+    static void manageLocation(){}
     
-    abstract void assignFlight();
+    static void checkInPassenger(){}
     
-    abstract void routeBag();
+    static void viewData(){}
     
-    abstract void loadBag();
+    static void assignFlight(){}
     
-    abstract void departFlight();
+    static void routeBag(){}
     
-    abstract void cancelFlight();
+    static void loadBag(){}
     
-    abstract void undo();
+    static void departFlight(){}
     
-    abstract void search();
+    static void cancelFlight(){}
+    
+    static void undo(){}
+    
+    static void search(){}
 }

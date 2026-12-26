@@ -21,7 +21,7 @@ public class CustomGraph{
         }
     }
     
-    CustomHashMap<String, CustomLinkedList<Edge>> graph = new CustomHashMap<>();
+    public CustomHashMap<String, CustomLinkedList<Edge>> graph = new CustomHashMap<>();
     
     public boolean containsVertex(String vertexName){
         return graph.containsKey(vertexName);
@@ -58,7 +58,7 @@ public class CustomGraph{
     
     @Override
     public String toString(){
-        String text = "===== Graph Adjacency List =====\n";
+        String text = "\n===== Graph Adjacency List =====\n";
         
         for(int i = 0; i < graph.bucket.length; i++){
             if(graph.bucket[i] != null){
@@ -94,6 +94,7 @@ public class CustomGraph{
         
         found.addFirst(from);
         distanceFrom.put(from, 0);
+        prevVertex.put(from, null);
             
         while(true){ // Only stops on break command
             String closestUnvisited = null; // To simply see this as the previous vertex.
@@ -106,7 +107,6 @@ public class CustomGraph{
                     yet defined OR the current vertex is closer to the target than the previous vertex (The context here is if the 
                     "Closest Unvisited Vertex" is set by a vertex.
                     */
-
                     closestUnvisited = vertex;
             }
             
@@ -123,7 +123,6 @@ public class CustomGraph{
 
                 int totalDistance = distanceFrom.get(closestUnvisited) +  edge.getData().weight;
 
-                
                 if (!distanceFrom.containsKey(vertex)){
                     found.addLast(vertex);
                     distanceFrom.put(vertex, totalDistance);
@@ -134,7 +133,8 @@ public class CustomGraph{
                     prevVertex.put(vertex, closestUnvisited);
                 }
             }  
-        }
+        } // End of while loop. Basically this loop is in charge of finding the shortest path.
+          // the code below this determines wether it is found or not.
         
         if (!distanceFrom.containsKey(to)) {
             System.out.println(distanceFrom + " failed");
@@ -144,11 +144,13 @@ public class CustomGraph{
         String v = to;
         while (v != null) {
             path.addFirst(v);
-
-            if(prevVertex.containsKey(v))
+            
+            if(prevVertex.containsKey(v)){
                 v = prevVertex.get(v);
+            }
         }
-
+        
+        System.out.println("Travel time: " + distanceFrom.get(to) + " minutes");
         return path;
     }
 }

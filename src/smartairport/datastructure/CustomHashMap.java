@@ -15,7 +15,7 @@ public class CustomHashMap<K, V> {
     
     /*create an array of buckets, where each used bucket holds a LinkedList of entries. 
     (we will later make it 16 buckets)*/
-    protected CustomLinkedList<Entry<K, V>>[] bucket;     //<--- changed access to default
+    public CustomLinkedList<Entry<K, V>>[] bucket;     //<--- changed access to default
 
     //amount of entries across all buckets, note that one bucket may hold multiple entries in a linked list
     private int size;

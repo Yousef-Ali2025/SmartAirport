@@ -1,34 +1,91 @@
 package smartairport.menu;
 
-public class Menu implements MenuInterface{
+import smartairport.entity.*;
+import smartairport.datastructure.*;
+
+public class Menu implements MenuInterface{ // Later name this to airport system
+    static CustomLinkedList<String> terminalData = new CustomLinkedList<>();
     
-    @Override
-    public void manageLocation(int num){}
+    static TerminalMap terminalGraph = new TerminalMap();
+    static CustomHashMap<String, Passenger> passengersById = new CustomHashMap<>();
     
-    @Override
-    public void checkInPassenger(){}
+    public static void manageLocation(){
+        boolean manage = true;
+        System.out.println("""
+                           
+                           ****************************************
+                                       Manage Locations
+                           ****************************************
+                           1. Add Location
+                           2. Add Route Between Location
+                           ...
+                           5. Find Shortest Path
+                           6. Display Paths
+                           ----------------------------------------
+                           0. Finish Managing Location
+                           ****************************************""");
+        
+        while(manage){
+            switch(Input.number("Select Option (1-6 OR 0): ")){
+
+                case 1 :
+                    System.out.println("\n----------- Adding New Location ----------");
+                    String locName = Input.text("Location Name: ");
+                    if(!terminalGraph.map.containsVertex(locName)){
+                        terminalGraph.map.addLocation(locName);
+                        System.out.println("Location " + locName + " successfully added.");
+                    }
+                    else System.out.println("Location " + locName + " already exists!");
+                    break;
+                case 2 :
+                    System.out.println("\n----------- Adding New Route ----------");
+                    terminalGraph.map.addRoute(Input.text("Start Location: "),
+                    Input.text("To Location: "),
+                    Input.number("Route Distance (minutes): "));
+                    break;
+                // Case 3 remove location, Case 4 remove route, Case 5 find shortest path
+                    
+                case 5 :
+                    
+                    System.out.println("\n----------- Finding Shortest Path ----------");
+                    System.out.println(terminalGraph.map.
+                        shortestPath(Input.text("Start Location: "),
+                        Input.text("To Location: ")));
+                    break;
+                
+                case 6 :
+                    System.out.println(terminalGraph.map);
+                    break;
+                    
+                case 0 :
+                    manage = false;
+                    break;
+            }
+        }
+    }
     
-    @Override
-    public void viewData(){}
+    public static void checkInPassenger(){
+        
+    }
     
-    @Override
-    public void assignFlight(){}
+    public static void viewData(){
+    }
     
-    @Override
-    public void routeBag(){}
+    public static void assignFlight(){
+        
+    }
     
-    @Override
-    public void loadBag(){}
+    public static void routeBag(){
+    }
     
-    @Override
-    public void departFlight(){}
+    public static void loadBag(){}
     
-    @Override
-    public void cancelFlight(){}
+    public static void departFlight(){}
     
-    @Override
-    public void undo(){}
+    public static void cancelFlight(){}
     
-    @Override
-    public void search(){}
+    public static void undo(){}
+    
+    public static void search(){}
+    
 }
