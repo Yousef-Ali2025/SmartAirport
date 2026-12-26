@@ -75,82 +75,82 @@ public class CustomGraph{
                             current.getData().value.toString() + "\n"; 
                     current = current.getNextNode();
                 }
-                
             }
         }
         
         return text;
     }
     
-    public CustomLinkedList<String> shortestPath(String from, String to) {
+    public CustomLinkedList<String> shortestPath(String from, String to){
         CustomLinkedList<String> path = new CustomLinkedList<>();
-
-        if (!graph.containsKey(from) || !graph.containsKey(to)) {
-            System.out.println("Path not found");
+        if(!graph.containsKey(from) || !graph.containsKey(to)){
             return path;
         }
+        
+        CustomHashMap<String, Integer> distanceFrom = new CustomHashMap<>();
+        CustomHashMap<String, String> prevVertex = new CustomHashMap<>();
+        CustomLinkedList<String> found = new CustomLinkedList<>();
+        CustomLinkedList<String> visited = new CustomLinkedList<>();
+        
+        found.addFirst(from);
+        distanceFrom.put(from, 0);
+            
+        while(true){
+            
+            String unvisited = null;
 
-        // rename CustomHashMap to whatever your hashmap class is called
-        CustomHashMap<String, Integer> dist = new CustomHashMap<>();
-        CustomHashMap<String, String> prev = new CustomHashMap<>();
-        CustomLinkedList<String> found = new CustomLinkedList<>();   // vertices with a distance
-        CustomLinkedList<String> visited = new CustomLinkedList<>(); // vertices locked in
-
-        dist.put(from, 0);
-        found.addLast(from);
-
-        while (true) {
-            // 1. pick the closest unvisited vertex
-            String u = null;
             for (Node<String> n = found.getHead(); n != null; n = n.getNextNode()) {
-                String v = n.getData();
-                if (!visited.contains(v) && (u == null || dist.get(v) < dist.get(u))) {
-                    u = v;
-                }
+                String vertex = n.getData();
+
+                if (!visited.contains(vertex) && (unvisited == null || 
+                        distanceFrom.get(vertex) < distanceFrom.get(unvisited)))
+                    unvisited = vertex;
             }
-            if (u == null || u.equals(to)) break;
-            visited.addLast(u);
+            
+            if(unvisited == null || unvisited.equals(to)) break;        
+            visited.addLast(unvisited);
 
-            // 2. update its neighbours
-            CustomLinkedList<Edge> edges = graph.get(u);
-            if (edges == null) continue;
+            CustomLinkedList<Edge> edges = graph.get(unvisited);
+            if(edges == null) continue;
 
-            for (Node<Edge> e = edges.getHead(); e != null; e = e.getNextNode()) {
-                String v = e.getData().toVertex;
-                if (visited.contains(v)) continue;
+            
+            for(Node<Edge> edge = edges.getHead(); edge != null; edge = edge.getNextNode()){
+                String vertex = edge.getData().toVertex;
+                if(visited.contains(vertex)) continue;
 
-                int newDist = dist.get(u) + e.getData().weight;
+                int totalDistance = distanceFrom.get(unvisited) +  edge.getData().weight;
 
-                if (!dist.containsKey(v)) {
-                    found.addLast(v); // first time seeing it
-                    dist.put(v, newDist);
-                    prev.put(v, u);
-                } else if (newDist < dist.get(v)) {
-                    dist.put(v, newDist);
-                    prev.put(v, u);
+                
+                if (!distanceFrom.containsKey(vertex)){
+                    found.addLast(vertex);
+                    distanceFrom.put(vertex, totalDistance);
+                    prevVertex.put(vertex, unvisited);
                 }
-            }
+                else if(totalDistance < distanceFrom.get(vertex)){
+                    distanceFrom.put(vertex, totalDistance);
+                    prevVertex.put(vertex, unvisited);
+                }
+            }  
         }
-
-        if (!dist.containsKey(to)) {
-            System.out.println("Path not found");
+        
+        if (!distanceFrom.containsKey(to)) {
+            System.out.println(distanceFrom);
             return path;
         }
 
-        buildPath(prev, to, path);
-        System.out.println("Shortest distance: " + dist.get(to));
+        String v = to;
+        while (v != null) {
+            path.addFirst(v);
+
+            if(prevVertex.containsKey(v))
+                v = prevVertex.get(v);
+            else v = null;
+        }
+
         return path;
     }
-
-    // goes back to the start first, then adds vertices in forward order
-    private void buildPath(CustomHashMap<String, String> prev, String v,
-                           CustomLinkedList<String> path) {
-        if (prev.containsKey(v)) {
-            buildPath(prev, prev.get(v), path);
-        }
-        path.addLast(v);
-    }
 }
+
     // Use a HashMap<String, TerminalLocation> for finding locations by name.
     // For each name keep a list of outgoing edges. An Edge can be a small class
     // inside this one with the neighbour's name and the travel time in minutes.
