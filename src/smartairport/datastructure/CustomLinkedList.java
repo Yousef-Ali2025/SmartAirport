@@ -241,21 +241,21 @@ public class CustomLinkedList<T> {
     New Method to see if it has an item already.. i'll explain later
     */
     public boolean contains(T item){
-        boolean found = false;
+    boolean found = false;
 
-        if(!isEmpty()){
+        if (!isEmpty()) {
             Node<T> t = head;
-            
-            int c = 1;
-            while(t.getNextNode() != null && t.getNextNode().getData() != item){
-                t = t.getNextNode(); c++;
+
+            while (t != null && !t.getData().equals(item)) {
+                t = t.getNextNode();
             }
 
-            if(c <= size && t.getData().equals(item)){
+            if (t != null) {
                 found = true;
             }
         }
-        return found;
+
+    return found;
     }
 
     //This is where we retrieve the data stored inside the node at the given index.

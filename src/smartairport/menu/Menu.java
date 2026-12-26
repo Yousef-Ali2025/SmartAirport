@@ -1,7 +1,5 @@
 package smartairport.menu;
 
-import smartairport.MenuInterface;
-
 public class Menu implements MenuInterface{
     
     @Override

@@ -35,7 +35,7 @@ public class Main{
         // then 11. The first two should show a message and 11 should exit.
         
         CustomGraph g = new CustomGraph();
-        
+          
         g.addLocation("Loc1");
         g.addLocation("Loc2");
         g.addLocation("Loc3");
@@ -43,16 +43,26 @@ public class Main{
         g.addLocation("Loc5");
         g.addLocation("Loc5");
         g.addLocation("Location");
+
+        g.addRoute("Loc1", "Loc2", 2);
+//        g.addRoute("Loc1", "Loc3", 3);
+        g.addRoute("Loc1", "Loc4", 1);
         
-        g.addRoute("Loc1", "Loc2", 10);
-        g.addRoute("Location", "Loc2", 10);
-        g.addRoute("Loc1", "Loc17", 10);
+        g.addRoute("Loc2", "Loc5", 4);
+        
+        g.addRoute("Loc4", "Loc2", 4);
+        g.addRoute("Loc4", "Location", 2);
+        
+        g.addRoute("Location", "Loc2", 5);
+        g.addRoute("Loc1", "Loc17", 6);
+
+        
         
         System.out.print(g);
-
-//        CustomHashMap<String, Integer> hm = new CustomHashMap<>();
-//        
-//        hm.put("Meow", 2);
-//        System.out.println(hm);
+        
+        System.out.println("\n");
+        
+        System.out.println(g.shortestPath("Loc1", "Loc3"));
+    
     }
 }

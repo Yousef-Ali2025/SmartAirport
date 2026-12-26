@@ -3,7 +3,7 @@ package smartairport.datastructure;
 public class CustomHashMap<K, V> {
 
     //Entry class, each Entry has key and value.
-    static class Entry<K, V> {                   //<--- changed access to default
+    protected static class Entry<K, V> {                   //<--- changed access to default
         K key;
         V value;
 
@@ -15,7 +15,7 @@ public class CustomHashMap<K, V> {
     
     /*create an array of buckets, where each used bucket holds a LinkedList of entries. 
     (we will later make it 16 buckets)*/
-    CustomLinkedList<Entry<K, V>>[] bucket;     //<--- changed access to default
+    protected CustomLinkedList<Entry<K, V>>[] bucket;     //<--- changed access to default
 
     //amount of entries across all buckets, note that one bucket may hold multiple entries in a linked list
     private int size;
@@ -149,7 +149,7 @@ public class CustomHashMap<K, V> {
 //    ==================== Search ====================
     
     //Searches for the specified key and returns its entry, or null if the key doesn't exist.
-    private Entry<K, V> findEntry(K key) {
+    protected Entry<K, V> findEntry(K key) {
 
         if (key != null) {  //Exception handling for null keys.
             int index = getHashKey(key);    //Calculate which bucket to search.
