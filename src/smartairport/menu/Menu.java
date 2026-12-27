@@ -4,7 +4,10 @@ import smartairport.entity.*;
 import smartairport.datastructure.*;
 
 public class Menu implements MenuInterface{ // Later name this to airport system
-    static CustomLinkedList<String> terminalData = new CustomLinkedList<>();
+    String terminalData;
+    String passengerData;
+    String flightData;
+    String baggageData; // these will later be used to store data.
     
     static TerminalMap terminalGraph = new TerminalMap();
     static CustomHashMap<String, Passenger> passengersById = new CustomHashMap<>();
@@ -31,11 +34,11 @@ public class Menu implements MenuInterface{ // Later name this to airport system
                 case 1 :
                     System.out.println("\n----------- Adding New Location ----------");
                     String locName = Input.text("Location Name: ");
-                    if(!terminalGraph.map.containsVertex(locName)){
+                    if(!terminalGraph.map.containsVertex(locName) && !locName.equals("")){
                         terminalGraph.map.addLocation(locName);
                         System.out.println("Location " + locName + " successfully added.");
                     }
-                    else System.out.println("Location " + locName + " already exists!");
+                    else System.out.println("Add Location Error! Input cannot be: " + (!locName.equals("")? locName : "null"));
                     break;
                 case 2 :
                     System.out.println("\n----------- Adding New Route ----------");
@@ -44,6 +47,17 @@ public class Menu implements MenuInterface{ // Later name this to airport system
                     Input.number("Route Distance (minutes): "));
                     break;
                 // Case 3 remove location, Case 4 remove route, Case 5 find shortest path
+                  
+                case 3 :
+                    System.out.println("\n----------- Removing Location ----------");
+                    terminalGraph.map.removeLocation(Input.text("Input Location Name: "));
+                    break;
+                    
+                case 4 :
+                    System.out.println("\n----------- Removing Route ----------");
+                    terminalGraph.map.removeRoute(Input.text("Input Start Location: "),
+                            Input.text("Input To Location: "));
+                    break;
                     
                 case 5 :
                     

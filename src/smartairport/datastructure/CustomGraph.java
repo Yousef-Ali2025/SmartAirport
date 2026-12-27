@@ -56,6 +56,37 @@ public class CustomGraph{
         else return -1;
     }
     
+    public void removeLocation(String vertexName){
+        graph.remove(vertexName);
+        // also remove every vertex that has vertexName in its list.
+    }
+    
+    public void removeRoute(String startVertex, String toVertex){
+        Node<Edge> startList = graph.get(startVertex).getHead();
+        Node<Edge> toList = graph.get(toVertex).getHead();
+        
+        Node<Edge> currentStart = startList;
+        
+        while(currentStart != null){
+            if(currentStart.getData().toVertex.equals(toVertex))
+                break;
+            currentStart = currentStart.getNextNode();
+        }
+        
+        Node<Edge> currentTo = toList;
+        while(currentTo != null){
+            if(currentTo.getData().toVertex.equals(startVertex))
+                break;
+            currentTo = currentTo.getNextNode();
+        }
+        
+        if(currentStart != null && currentTo != null ){
+            graph.get(startVertex).remove(currentStart.getData());
+            graph.get(toVertex).remove(currentTo.getData());
+        }
+        
+    }
+    
     @Override
     public String toString(){
         String text = "\n===== Graph Adjacency List =====\n";
