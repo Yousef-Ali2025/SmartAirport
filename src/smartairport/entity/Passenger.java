@@ -21,7 +21,7 @@ public class Passenger {
     //note that flightNumber and id are strings becuase they can be something like MH1234
     
     
-    //constructor:
+    //constructor will be used by Menu.java
     public Passenger(String id, String name, String flightNumber, int bagCount, int sequence) {
 
         //reject null or blank values for id, name, or flight number. (.isBlank represents "" or "  " etc)
