@@ -2,22 +2,98 @@ package smartairport.entity;
 
 public class Passenger {
 
-    // One object represents one passenger, even if they check in several bags.
+   
+    //passenger's id (will use this to retrieve passenger's information quickly using the hash map)
+    private String id;
 
-    // Passenger(String id, String name, String flightNumber, int bagCount, int sequence)
-    //     Save all five values in fields with the same names. Keep id as a String
-    //     so an ID like "0012" keeps its zeros. Names can contain spaces.
-    //     Reject blank text and negative bag counts. Zero bags is valid.
-    //     sequence is the check-in order assigned by AirportSystem, starting at 1.
+    //passenger's name
+    private String name;
 
-    // String toString()
-    //     Return a single line for the menu, for example
-    //     P01 | Sara Ali | flight MH1234 | bags 2 | check-in #1
+    //passenger's flight number
+    private String flightNumber;
 
-    // For the check-in and search code in AirportSystem, use id to distinguish
-    // people with the same name. Search by name should return both of them.
-    // Removing P01 should only remove bags whose ownerId is P01.
+    //passenger's amount of bags, can be 0
+    private int bagCount;
 
-    // Try two passengers named Sara, one with 0 bags and one with 2.
-    // Both should appear in a name search, but only one in an ID lookup.
+    //sequence is the order in which the passenger checked in. it starts from 1 and goes up. Automatically assigned.
+    private final int sequence;
+
+    //note that flightNumber and id are strings becuase they can be something like MH1234
+    
+    
+    //constructor:
+    public Passenger(String id, String name, String flightNumber, int bagCount, int sequence) {
+
+        //reject null or blank values for id, name, or flight number. (.isBlank represents "" or "  " etc)
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("ID cannot be empty!");
+        } 
+        else if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be empty!");
+        } 
+        else if (flightNumber == null || flightNumber.isBlank()) {
+            throw new IllegalArgumentException("Flight number cannot be empty!");
+        } 
+
+        //reject negative numbers for bagCount (Zero is allowed here)
+        else if (bagCount < 0) {
+            throw new IllegalArgumentException("You can't have negative amount of baggages!");
+        } 
+
+        //reject sequence less than 1
+        else if (sequence < 1) {
+            throw new IllegalArgumentException("Sequence cannot be less than 1!");
+        }
+
+        //checking duplicate ids or whether a flight is available is already implemented in Menu.java checkInPassenger()
+        
+        
+        //.trim trims unnecessary blanks off the string
+        this.id = id.trim();
+        this.name = name.trim();
+        this.flightNumber = flightNumber.trim();
+        this.bagCount = bagCount;
+        this.sequence = sequence;
+    }
+
+    //getters
+    public String getId() {
+        return this.id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public String getFlightNumber() {
+        return this.flightNumber;
+    }
+
+    public int getBagCount() {
+        return this.bagCount;
+    }
+
+    public int getSequence() {
+        return this.sequence;
+    }
+
+    //toString method printing out everything.
+    @Override
+    public String toString() {
+        
+        //formatted it for readability
+        return String.format("%-7s | %-30s | %-7s | %-6d | #%d",
+                this.id, this.name, this.flightNumber, this.bagCount, this.sequence);
+    }
+
+    //test main method:
+    /*
+    public static void main(String[] args) {
+        Passenger p1 = new Passenger("P001", "Yousef Ali", "MH1234", 3, 1);
+        Passenger p2 = new Passenger("P002", "Nafi", "MH1234", 0, 2);
+
+        System.out.println(p1);
+        System.out.println(p2);
+    }
+    */
 }
