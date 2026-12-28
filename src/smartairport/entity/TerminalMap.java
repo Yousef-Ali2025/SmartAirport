@@ -1,10 +1,22 @@
 package smartairport.entity;
 
+import smartairport.datastructure.CustomHashMap;
 import smartairport.datastructure.CustomGraph;
+import smartairport.datastructure.CustomLinkedList;
 
 public class TerminalMap {
+    
+    public CustomHashMap<String, String> codeToName = new CustomHashMap<>();
     public CustomGraph map = new CustomGraph();
     
+    public TerminalMap(){
+        codeToName.put("CI", "Check-In Terminal");
+        map.addLocation("CI");
+    }
+    
+    public void displayCode(){
+        System.out.println(codeToName);
+    }
 }
 
 // One location is one point on the map, such as "Baggage Hall" or "Gate A".

@@ -242,7 +242,7 @@ public class CustomHashMap<K, V> {
     
     @Override
     public String toString(){ // Still on progress..
-        String text = "{";
+        StringBuilder text = new StringBuilder("{");
         
         for(CustomLinkedList<Entry<K, V>> entryList : bucket){
             if(entryList != null){
@@ -250,13 +250,14 @@ public class CustomHashMap<K, V> {
 
                 Node<Entry<K, V>> current = head;
                 while(current != null){
-                    text += current.getData().key + " = " + current.getData().value + ", ";
+                    text.append(current.getData().key + " = ").append(current.getData().value).append(", ");
+                    
                     current = current.getNextNode();
                 }
             }
         }
-        text += "}";
+        text.delete(text.length()-2, text.length()).append("}");
         
-        return text;
+        return text.toString();
     }
 }
