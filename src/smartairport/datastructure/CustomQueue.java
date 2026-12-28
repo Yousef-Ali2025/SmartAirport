@@ -1,29 +1,40 @@
 package smartairport.datastructure;
 
-public class CustomQueue {
+// First in, first out. The front of the line is the head of the list.
+public class CustomQueue<T> {
+    private final CustomLinkedList<T> items = new CustomLinkedList<>();
 
-    // Use CustomQueue<T> with one CustomLinkedList<T> called items.
-    // Bags leave in the order they arrived. The head is the front of the queue.
+    // Join the back of the line.
+    public void enqueue(T value) {
+        items.addLast(value);
+    }
 
-    // void enqueue(T value)
-    //     Add to the back with items.addLast(value).
+    // Take the first item out, or return null if empty.
+    public T dequeue() {
+        return items.removeFirst();
+    }
 
-    // T dequeue()
-    //     Return items.removeFirst(). An empty queue returns null.
+    // Look at the first item without taking it out.
+    public T peek() {
+        return items.peekFirst();
+    }
 
-    // T peek()
-    //     Return items.peekFirst(). Looking at a bag must not remove it.
+    // Let the list keep track of the count.
+    public int size() {
+        return items.size();
+    }
 
-    // int size() and boolean isEmpty()
-    //     Ask items for both answers. A second counter can get out of sync.
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
 
-    // T get(int index)
-    //     Return items.get(index). Index 0 is the bag that would leave next.
+    // Position zero is the front.
+    public T get(int index) {
+        return items.get(index);
+    }
 
-    // boolean remove(T value)
-    //     Use items.remove(value) when a passenger cancels. Return whether the
-    //     bag was found. Keep every other bag in its original position.
-
-    // Try enqueueing A, B, C. Peek twice (both A), remove B, then dequeue
-    // three times. You should get A, C, null.
+    // Remove a cancelled item while keeping the others in order.
+    public boolean remove(T value) {
+        return items.remove(value);
+    }
 }
