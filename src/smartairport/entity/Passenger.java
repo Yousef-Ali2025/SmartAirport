@@ -45,7 +45,7 @@ public class Passenger {
             throw new IllegalArgumentException("Sequence cannot be less than 1!");
         }
 
-        //checking duplicate ids or whether a flight is available is already implemented in Menu.java checkInPassenger()
+        //checking duplicate ids and other errors is already implemented in Menu.java (in checkInPassenger() specifically)
         
         
         //.trim trims unnecessary blanks off the string
