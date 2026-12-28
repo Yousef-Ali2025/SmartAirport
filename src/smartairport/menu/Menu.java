@@ -4,12 +4,6 @@ import smartairport.entity.*;
 import smartairport.datastructure.*;
 
 public class Menu implements MenuInterface { // Later name this to airport system
-
-    String terminalData;
-    String passengerData;
-    String flightData;
-    String baggageData; // these will later be used to store data.
-
     //    ==================== Terminal Management ====================
     static TerminalMap terminalGraph = new TerminalMap();
 
@@ -17,7 +11,7 @@ public class Menu implements MenuInterface { // Later name this to airport syste
     /*Stores passengers as key-value pairs for fast lookup.
       The key is the passenger's ID, and the value is a Passenger.java object containing all of his/her information. */
     static CustomHashMap<String, Passenger> passengersById = new CustomHashMap<>();
-
+    
     // ******************** Stuff I added starts here ********************
     //added this, stores passengers in their original check-in order.
     static CustomLinkedList<Passenger> passengers = new CustomLinkedList<>();
@@ -58,26 +52,31 @@ public class Menu implements MenuInterface { // Later name this to airport syste
                            ****************************************
                            1. Add Location
                            2. Add Route Between Location
-                           ...
+                           3. Remove Location
+                           4. Remove Route
                            5. Find Shortest Path
                            6. Display Paths
+                           7. Display Code Names                           
                            ----------------------------------------
                            0. Finish Managing Location
                            ****************************************""");
 
         while (manage) {
-            switch (Input.number("Select Option (1-6 OR 0): ")) {
+            switch (Input.number("\nSelect Option (1-6 OR 0): ")) {
 
                 case 1:
                     System.out.println("\n----------- Adding New Location ----------");
                     String locName = Input.text("Location Name: ");
-                    if (!terminalGraph.map.containsVertex(locName) && !locName.equals("")) {
-                        terminalGraph.map.addLocation(locName);
-                        System.out.println("Location " + locName + " successfully added.");
-                    } else {
-                        System.out.println("Add Location Error! Input cannot be: " + (!locName.equals("") ? locName : "null"));
+                    String locId = Input.text("Location ID: ");
+                    if(!terminalGraph.map.containsVertex(locId) && (!locId.equals("") && !locName.equals(""))){
+                        terminalGraph.codeToName.put(locId, locName);
+                        terminalGraph.map.addLocation(locId);
                     }
+                    else System.out.println("Add Location Error! " + 
+                            (terminalGraph.map.containsVertex(locId)? "Location " + locId + " already exist!" : "") + 
+                            ((locId.equals("") || locName.equals(""))? "Location Name or Id cannot be empty!" : ""));
                     break;
+                    
                 case 2:
                     System.out.println("\n----------- Adding New Route ----------");
                     terminalGraph.map.addRoute(Input.text("Start Location: "),
@@ -102,11 +101,16 @@ public class Menu implements MenuInterface { // Later name this to airport syste
                     System.out.println("\n----------- Finding Shortest Path ----------");
                     System.out.println(terminalGraph.map.
                             shortestPath(Input.text("Start Location: "),
-                                    Input.text("To Location: ")));
+                                Input.text("To Location: ")));
                     break;
 
                 case 6:
                     System.out.println(terminalGraph.map);
+                    break;
+                    
+                case 7 :
+                   System.out.println("\n----------- Displaying Code to Name ----------");
+                    terminalGraph.displayCode();
                     break;
 
                 case 0:
@@ -118,15 +122,56 @@ public class Menu implements MenuInterface { // Later name this to airport syste
     
     //    ==================== Baggage routing and loading ====================
     public static void routeBag() {
+        BaggageItem toBeRouted = waitingBags.peek();
         
+        if(toBeRouted != null){
+            UndoAction action = new UndoAction(UndoAction.LOAD_BAG,
+                    passengersById.get(toBeRouted.getOwnerId()),
+                    flightsByNumber.get(toBeRouted.getFlightNumber()));
+            action.saveBags();
+            
+            toBeRouted.setStatus(BaggageItem.DELIVERED);
+
+            System.out.println("\n" + toBeRouted);
+            System.out.println(terminalGraph.map.shortestPath("CI", toBeRouted.getGate()));
+            
+            System.out.println(toBeRouted.getId() + " Successfully Routed To Gate " + toBeRouted.getGate() + "\n");
+            flightsByNumber.get(toBeRouted.getFlightNumber()).getLoaded().push(toBeRouted);
+            waitingBags.dequeue();
+        }
+        
+        else System.out.println("No Baggage Waiting in Queue!");
     }
 
     public static void loadBag() {
-        
+        String flightToLoad = Input.text("Input Flight Number To Load: ");
+        if(flightsByNumber.containsKey(flightToLoad)){
+            if(!flightsByNumber.get(flightToLoad).getLoaded().isEmpty()){
+                CustomStack<BaggageItem> tempStack = flightsByNumber.get(flightToLoad).getLoaded();
+                BaggageItem temp = tempStack.peek();
+
+                System.out.println(tempStack);
+
+                while(temp != null){
+                    UndoAction action = new UndoAction(UndoAction.UNLOAD_BAG,
+                            passengersById.get(temp.getOwnerId()),
+                            flightsByNumber.get(temp.getFlightNumber()));
+                    action.saveBags();
+
+                    temp.setStatus(BaggageItem.LOADED);
+
+                    System.out.println("\n" + temp);
+                    System.out.println(terminalGraph.map.shortestPath("CI", temp.getGate()) + "\n");
+
+                    System.out.println(temp.getId() + " Successfully Loaded To Flight " + temp.getFlightNumber());
+                    tempStack.pop();
+                    temp = tempStack.peek();
+                }
+            }
+            else System.out.println("No Baggage Has Been Delivered");
+        }
+        else System.out.println("Flight Number" + flightToLoad + " Not Found!");
     }
-    
-    
-    
 
     // ****************************************
     //    ==================== Check-in ====================
@@ -482,7 +527,7 @@ public class Menu implements MenuInterface { // Later name this to airport syste
     }
 
     //Check that the flight number is unique and the gate exists on the terminal map.
-    private static void registerFlight() {
+    private static void registerFlight(){  
         String number = Input.text("Flight number: ").toUpperCase();
         //check for duplicate flight numbers before asking for the rest of the details.
         if (flightsByNumber.containsKey(number)) {

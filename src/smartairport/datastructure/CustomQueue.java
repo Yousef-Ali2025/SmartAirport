@@ -37,4 +37,13 @@ public class CustomQueue<T> {
     public boolean remove(T value) {
         return items.remove(value);
     }
+    
+    @Override
+    public String toString(){
+        String text = "";
+        for(Node<T> item = items.getHead(); item != null; item = item.getNextNode()){
+            text += item.getData() + "\n";
+        }
+        return text;
+    }
 }

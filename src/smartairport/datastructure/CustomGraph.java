@@ -115,6 +115,8 @@ public class CustomGraph{
     public CustomLinkedList<String> shortestPath(String from, String to){
         CustomLinkedList<String> path = new CustomLinkedList<>();
         if(!graph.containsKey(from) || !graph.containsKey(to)){
+            if(!graph.containsKey(from)) System.out.println("Start Location Not Found!");
+            if(!graph.containsKey(to)) System.out.println("End Location Not Found!");
             return path;
         }
         
